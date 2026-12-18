@@ -109,8 +109,10 @@ function render() {
 
   // grid
   const alive = s.languages.filter((l) => l.alive);
+  const q = ($("#q").value || "").trim().toLowerCase();
+  const shown = q ? alive.filter((l) => (l.name + " " + l.native).toLowerCase().includes(q)) : alive;
   const net = (l) => l.kills - l.saves;
-  const ordered = [...alive].sort((a, b) =>
+  const ordered = [...shown].sort((a, b) =>
     sortMode === "az" ? a.name.localeCompare(b.name) : net(b) - net(a) || b.kills - a.kills || a.name.localeCompare(b.name)
   );
   const dangerRank = [...alive].sort((a, b) => net(b) - net(a) || b.kills - a.kills);
@@ -137,7 +139,7 @@ function render() {
         </div>
       </article>`;
     })
-    .join("");
+    .join("") || `<p class="empty">No living language matches "${esc(q)}". Check the graveyard.</p>`;
 
   // feed
   const feed = $("#feed");
@@ -298,6 +300,7 @@ document.addEventListener("click", (e) => {
   }
 });
 $("#cGo").addEventListener("click", submitVote);
+$("#q").addEventListener("input", () => render());
 $("#myLang").addEventListener("change", (e) => {
   localStorage.setItem("lk-mylang", e.target.value);
   render();

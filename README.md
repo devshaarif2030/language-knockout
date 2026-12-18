@@ -6,7 +6,7 @@ Runs on Cloudflare's free tier: Pages (static site), Pages Functions (API), D1 (
 
 ## How the game works
 
-- 41 languages. Each visitor gets one vote per round: **Kill** or **Save**.
+- 108 languages: the main national or most spoken language of every region, plus Latin and Esperanto for fun. Each visitor gets one vote per round: **Kill** or **Save**.
 - Score = kills minus saves. When the round ends, the highest score is eliminated.
 - Ties go to the language with more kills, then to a roster order that rotates every round.
 - Rounds with zero votes are skipped. Last language standing wins.
