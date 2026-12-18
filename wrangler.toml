@@ -11,3 +11,4 @@ migrations_dir = "migrations"
 [vars]
 ROUND_HOURS = "12"
 VOTES_PER_IP = "8"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG2FXJMjIm-l2Bu0"
