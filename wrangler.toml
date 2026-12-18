@@ -5,7 +5,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "language-knockout"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "934b189a-4619-4a6b-b486-fb97fc04eebf"
 migrations_dir = "migrations"
 
 [vars]
