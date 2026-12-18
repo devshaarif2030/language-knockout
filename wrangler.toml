@@ -1,0 +1,13 @@
+name = "language-knockout"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "language-knockout"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+migrations_dir = "migrations"
+
+[vars]
+ROUND_HOURS = "12"
+VOTES_PER_IP = "8"

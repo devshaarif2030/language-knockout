@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Knockout · The internet votes one language off Earth</title>
+<meta name="description" content="Every 12 hours the internet votes one language off Earth. Kill one or save yours. Last language standing becomes the world's language.">
+<meta property="og:title" content="Language Knockout">
+<meta property="og:description" content="Every 12 hours the internet votes one language off Earth. Kill one or save yours.">
+<meta property="og:image" content="https://language-knockout.pages.dev/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">LANGUAGE<span>KNOCKOUT</span></div>
+  <div class="clock">
+    <div class="clock-label" id="clockLabel">Next language dies in</div>
+    <div class="clock-time" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>The internet votes one language <em>off Earth</em> every 12 hours.</h1>
+  <p>Kill one. Or save yours. The last language standing becomes the world's language.</p>
+  <div class="stats">
+    <div><b id="sRound">-</b><span>round</span></div>
+    <div><b id="sAlive">-</b><span>languages left</span></div>
+    <div><b id="sVotes">-</b><span>votes this round</span></div>
+  </div>
+  <label class="mylang">I speak
+    <select id="myLang"><option value="">pick your language</option></select>
+  </label>
+</section>
+
+<section class="reveal" id="reveal" hidden></section>
+
+<main class="layout">
+  <section>
+    <div class="bar">
+      <h2>Still alive</h2>
+      <div class="sort">
+        <button data-sort="danger" class="on">In danger</button>
+        <button data-sort="az">A to Z</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside>
+    <h2>Live</h2>
+    <ul class="feed" id="feed"><li class="muted">No votes yet. Be the first.</li></ul>
+    <h2>Graveyard</h2>
+    <ul class="grave" id="grave"><li class="muted">Nobody has died. Yet.</li></ul>
+    <h2>Rules</h2>
+    <ol class="rules">
+      <li>One vote per person per round: <b>Kill</b> or <b>Save</b>.</li>
+      <li>A save cancels a kill. Score = kills minus saves.</li>
+      <li>When the clock hits zero, the highest score dies.</li>
+      <li>Unsaved languages are not safe. If the leaders are all saved, an unprotected one goes.</li>
+      <li>Rounds with zero votes are skipped.</li>
+      <li>Last language standing wins.</li>
+    </ol>
+    <p class="muted small">A game for fun. No real languages are harmed.</p>
+  </aside>
+</main>
+
+<div class="modal" id="confirm" hidden>
+  <div class="sheet">
+    <div class="sheet-hello" id="cHello"></div>
+    <h3 id="cTitle"></h3>
+    <p id="cText" class="muted"></p>
+    <div id="turnstile"></div>
+    <p class="err" id="cErr"></p>
+    <div class="row">
+      <button class="ghost" data-close>Cancel</button>
+      <button class="go" id="cGo">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="share" hidden>
+  <div class="sheet wide">
+    <h3>Vote counted. Now get backup.</h3>
+    <p class="muted">Your language only survives if your people show up.</p>
+    <canvas id="card" width="1200" height="630"></canvas>
+    <div class="row wrap">
+      <a class="btn x" id="shX" target="_blank" rel="noopener">Post on X</a>
+      <a class="btn wa" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn" id="shCopy">Copy link</button>
+      <button class="btn" id="shImg">Save image</button>
+      <button class="ghost" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

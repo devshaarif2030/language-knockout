@@ -1,0 +1,14 @@
+{
+  "name": "language-knockout",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:local": "wrangler d1 migrations apply language-knockout --local",
+    "db:remote": "wrangler d1 migrations apply language-knockout --remote",
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
